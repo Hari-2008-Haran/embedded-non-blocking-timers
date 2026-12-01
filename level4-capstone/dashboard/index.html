@@ -17,10 +17,12 @@ h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:0}
 .value{font-size:1.35rem;font-weight:650;overflow-wrap:anywhere}
 #log{max-height:260px;overflow:auto;font:13px ui-monospace,monospace;white-space:pre-wrap}
 button{padding:9px 14px;border:1px solid #cbd5e1;background:white;border-radius:9px;cursor:pointer}
+.notice{padding:12px 14px;background:#fff7df;border-radius:10px}
 </style></head>
 <body>
-<header><div><h1>IoT Light Monitor</h1><p class="muted">ESP32 · LDR · MQTT telemetry</p></div><span id="status" class="status offline">Connecting…</span></header>
-<section class="card"><p class="muted">Latest light sensor reading (0–4095)</p><div id="light" class="metric">—</div><p id="updated" class="muted">Waiting for device data…</p></section>
+<header><div><h1>IoT Light Monitor</h1><p class="muted">ESP32 · virtual light sensor · MQTT telemetry</p></div><span id="status" class="status offline">Connecting…</span></header>
+<p class="notice">Simulation demonstration using a shared public MQTT broker. Do not publish personal or confidential information.</p>
+<section class="card"><p class="muted">Latest sensor reading (0–4095)</p><div id="light" class="metric">—</div><p id="updated" class="muted">Waiting for device data…</p></section>
 <section class="grid">
 <div class="card"><p class="muted">Device ID</p><div id="device" class="value">—</div></div>
 <div class="card"><p class="muted">Sequence</p><div id="seq" class="value">—</div></div>
@@ -28,12 +30,12 @@ button{padding:9px 14px;border:1px solid #cbd5e1;background:white;border-radius:
 <div class="card"><p class="muted">Messages received</p><div id="messages" class="value">0</div></div>
 </section>
 <section class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><strong>Recent messages</strong><button id="clear">Clear log</button></div><pre id="log">No messages received yet.</pre></section>
-<p class="muted">Public demo broker and topic: never publish private or sensitive information.</p>
 <script>
 (() => {
  const topic="iot-capstone/lokesh/light", broker="wss://broker.hivemq.com:8884/mqtt";
  const status=document.getElementById("status"), log=document.getElementById("log");
  let received=0;
+ if(!window.mqtt){status.textContent="MQTT library unavailable";return;}
  const client=mqtt.connect(broker,{clientId:"web-capstone-"+Math.random().toString(16).slice(2),clean:true,connectTimeout:10000,reconnectPeriod:3000});
  function setStatus(t,on){status.textContent=t;status.className="status "+(on?"online":"offline");}
  client.on("connect",()=>{setStatus("Connected · subscribing",true);client.subscribe(topic,{qos:0},e=>{if(e)setStatus("Subscribe failed",false);else setStatus("Online · subscribed",true);});});
@@ -42,18 +44,19 @@ button{padding:9px 14px;border:1px solid #cbd5e1;background:white;border-radius:
  client.on("error",()=>setStatus("Connection error",false));
  client.on("message",(_t,message)=>{
   try{
-   const d=JSON.parse(message.toString()); if(typeof d.light!=="number")return;
+   const d=JSON.parse(message.toString());
+   if(typeof d.light!=="number")return;
    received++;
    document.getElementById("light").textContent=d.light;
    document.getElementById("device").textContent=d.device??"unknown";
    document.getElementById("seq").textContent=d.seq??"—";
    document.getElementById("uptime").textContent=d.uptime_ms==null?"—":(d.uptime_ms/1000).toFixed(1)+" s";
    document.getElementById("messages").textContent=received;
-   document.getElementById("updated").textContent="Last received: "+new Date().toLocaleTimeString();
+   document.getElementById("updated").textContent="Last received: "+new Date().toLocaleTimeString()+(d.simulated?" · simulated":"");
    const line=new Date().toLocaleTimeString()+"  "+JSON.stringify(d);
    if(log.textContent==="No messages received yet.")log.textContent="";
    log.textContent=line+"\n"+log.textContent;
-  }catch(_){/* Ignore malformed or unrelated messages. */}
+  }catch(_){}
  });
  document.getElementById("clear").addEventListener("click",()=>{log.textContent="Log cleared.";});
 })();
