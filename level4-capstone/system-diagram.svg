@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<rect width="1100" height="560" fill="#f8fafc"/>
+<text x="550" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#172554">ESP32 IoT Light Monitor — System Architecture</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="55" y="155" width="235" height="220" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="172" y="195" font-size="23" font-weight="bold" fill="#1e3a8a">Device</text>
+<text x="172" y="238" font-size="18" fill="#1e3a8a">ESP32 + LDR</text>
+<text x="172" y="272" font-size="16" fill="#1e3a8a">5-second sampling</text>
+<text x="172" y="304" font-size="16" fill="#1e3a8a">50-item offline queue</text>
+<text x="172" y="336" font-size="16" fill="#1e3a8a">Wi-Fi reconnect</text>
+<rect x="425" y="155" width="245" height="220" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+<text x="547" y="195" font-size="23" font-weight="bold" fill="#78350f">Transport</text>
+<text x="547" y="238" font-size="18" fill="#78350f">Wi-Fi / Internet</text>
+<text x="547" y="272" font-size="18" fill="#78350f">MQTT broker</text>
+<text x="547" y="306" font-size="16" fill="#78350f">broker.hivemq.com</text>
+<text x="547" y="338" font-size="16" fill="#78350f">MQTT topic</text>
+<rect x="805" y="155" width="240" height="220" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+<text x="925" y="195" font-size="23" font-weight="bold" fill="#14532d">Dashboard</text>
+<text x="925" y="238" font-size="18" fill="#14532d">Browser page</text>
+<text x="925" y="272" font-size="16" fill="#14532d">MQTT over WSS</text>
+<text x="925" y="306" font-size="16" fill="#14532d">Live sensor value</text>
+<text x="925" y="338" font-size="16" fill="#14532d">Device + message status</text>
+<g stroke="#334155" stroke-width="4" fill="none"><path d="M290 265 H425"/><path d="M670 265 H805"/></g>
+<g fill="#334155"><path d="M413 255 L425 265 L413 275 Z"/><path d="M793 255 L805 265 L793 275 Z"/></g>
+<text x="357" y="240" font-size="15" fill="#334155">MQTT / Wi-Fi</text>
+<text x="737" y="240" font-size="15" fill="#334155">MQTT / WSS</text>
+<rect x="300" y="425" width="500" height="75" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="550" y="455" font-size="18" font-weight="bold" fill="#334155">Cross-cutting design</text>
+<text x="550" y="482" font-size="16" fill="#334155">Local secrets · bounded buffering · timed retries · Wi-Fi power save</text>
+<path d="M172 375 V462 H300 M925 375 V462 H800" stroke="#64748b" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+</g></svg>
