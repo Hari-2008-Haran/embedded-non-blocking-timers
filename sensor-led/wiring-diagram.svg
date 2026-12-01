@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="1000" height="620" fill="#ffffff"/>
+<text x="500" y="42" font-family="Arial" font-size="26" text-anchor="middle" fill="#172554" font-weight="bold">Arduino Uno — LDR Sensor and LED Wiring</text>
+<rect x="60" y="100" width="350" height="440" rx="18" fill="#eef2ff" stroke="#334155" stroke-width="3"/>
+<text x="235" y="140" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#172554">Arduino Uno</text>
+<rect x="110" y="180" width="250" height="320" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="235" y="220" text-anchor="middle" font-family="Arial" font-size="20" fill="#1e3a8a">5V</text>
+<text x="235" y="300" text-anchor="middle" font-family="Arial" font-size="20" fill="#1e3a8a">A0</text>
+<text x="235" y="380" text-anchor="middle" font-family="Arial" font-size="20" fill="#1e3a8a">D9</text>
+<text x="235" y="460" text-anchor="middle" font-family="Arial" font-size="20" fill="#1e3a8a">GND</text>
+<g stroke="#dc2626" stroke-width="4" fill="none"><path d="M360 220 H520 V170 H650"/></g>
+<g stroke="#2563eb" stroke-width="4" fill="none"><path d="M360 300 H520 V270 H650"/></g>
+<g stroke="#16a34a" stroke-width="4" fill="none"><path d="M360 380 H520 V430 H650"/></g>
+<g stroke="#64748b" stroke-width="4" fill="none"><path d="M360 460 H520 V520 H650"/></g>
+<rect x="650" y="130" width="220" height="75" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="760" y="160" text-anchor="middle" font-family="Arial" font-size="20" fill="#78350f">LDR</text><text x="760" y="186" text-anchor="middle" font-family="Arial" font-size="15" fill="#78350f">to 5V and A0 junction</text>
+<rect x="650" y="235" width="220" height="75" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="760" y="265" text-anchor="middle" font-family="Arial" font-size="20" fill="#78350f">10 kΩ resistor</text><text x="760" y="290" text-anchor="middle" font-family="Arial" font-size="15" fill="#78350f">A0 junction to GND</text>
+<rect x="650" y="395" width="220" height="75" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="760" y="425" text-anchor="middle" font-family="Arial" font-size="20" fill="#14532d">220 Ω resistor</text><text x="760" y="450" text-anchor="middle" font-family="Arial" font-size="15" fill="#14532d">D9 to LED anode</text>
+<rect x="650" y="490" width="220" height="75" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="760" y="520" text-anchor="middle" font-family="Arial" font-size="20" fill="#14532d">LED cathode</text><text x="760" y="545" text-anchor="middle" font-family="Arial" font-size="15" fill="#14532d">to GND</text>
+<text x="500" y="595" text-anchor="middle" font-family="Arial" font-size="14" fill="#475569">LDR divider junction connects to A0; resistor connects that junction to GND.</text>
+</svg>
