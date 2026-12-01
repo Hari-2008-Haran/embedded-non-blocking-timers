@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="1000" height="620" fill="#fff"/>
+<text x="500" y="42" text-anchor="middle" font-family="Arial" font-size="27" font-weight="bold" fill="#172554">ESP32 + LDR Wiring Diagram</text>
+<rect x="70" y="100" width="390" height="440" rx="18" fill="#eff6ff" stroke="#1e40af" stroke-width="3"/>
+<text x="265" y="145" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#1e3a8a">ESP32 DevKit</text>
+<rect x="140" y="185" width="250" height="300" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="265" y="245" text-anchor="middle" font-family="Arial" font-size="22" fill="#1e3a8a">3V3</text>
+<text x="265" y="335" text-anchor="middle" font-family="Arial" font-size="22" fill="#1e3a8a">GPIO 34 (ADC)</text>
+<text x="265" y="425" text-anchor="middle" font-family="Arial" font-size="22" fill="#1e3a8a">GND</text>
+<path d="M390 245 H540 V190 H650" fill="none" stroke="#dc2626" stroke-width="5"/>
+<path d="M390 335 H540 V335 H650" fill="none" stroke="#2563eb" stroke-width="5"/>
+<path d="M390 425 H540 V480 H650" fill="none" stroke="#475569" stroke-width="5"/>
+<rect x="650" y="145" width="250" height="90" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="775" y="180" text-anchor="middle" font-family="Arial" font-size="22" fill="#78350f">LDR</text>
+<text x="775" y="210" text-anchor="middle" font-family="Arial" font-size="17" fill="#78350f">3V3 to ADC junction</text>
+<rect x="650" y="290" width="250" height="90" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="775" y="325" text-anchor="middle" font-family="Arial" font-size="22" fill="#78350f">ADC junction</text>
+<text x="775" y="355" text-anchor="middle" font-family="Arial" font-size="17" fill="#78350f">GPIO34 connection</text>
+<rect x="650" y="435" width="250" height="90" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<text x="775" y="470" text-anchor="middle" font-family="Arial" font-size="22" fill="#334155">10 kΩ resistor</text>
+<text x="775" y="500" text-anchor="middle" font-family="Arial" font-size="17" fill="#334155">ADC junction to GND</text>
+<text x="500" y="585" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Connect the LDR and 10 kΩ resistor as a voltage divider; junction goes to GPIO34.</text>
+</svg>
