@@ -2,62 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ESP32 IoT Light Monitor</title>
-<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<title>ESP32 IoT Light Monitor — Offline Demo</title>
 <style>
 :root{font-family:system-ui,Segoe UI,sans-serif;color:#172033;background:#f3f6fb}
 body{margin:0;padding:28px;max-width:900px;margin-inline:auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:0}
 .card{background:white;border:1px solid #dce3ee;border-radius:16px;padding:22px;margin-top:18px;box-shadow:0 4px 18px #1020400a}
-.status{padding:7px 12px;border-radius:999px;background:#e5e7eb;font-size:.9rem}
-.status.online{background:#dcfce7;color:#166534}.status.offline{background:#fee2e2;color:#991b1b}
+.status{padding:7px 12px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:.9rem}
 .metric{font-size:3.5rem;font-weight:750;letter-spacing:-2px;margin:8px 0}
 .muted{color:#64748b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .value{font-size:1.35rem;font-weight:650;overflow-wrap:anywhere}
-#log{max-height:260px;overflow:auto;font:13px ui-monospace,monospace;white-space:pre-wrap}
-button{padding:9px 14px;border:1px solid #cbd5e1;background:white;border-radius:9px;cursor:pointer}
+#log{font:13px ui-monospace,monospace;white-space:pre-wrap;line-height:1.7}
 .notice{padding:12px 14px;background:#fff7df;border-radius:10px}
 </style></head>
 <body>
-<header><div><h1>IoT Light Monitor</h1><p class="muted">ESP32 · virtual light sensor · MQTT telemetry</p></div><span id="status" class="status offline">Connecting…</span></header>
-<p class="notice">Simulation demonstration using a shared public MQTT broker. Do not publish personal or confidential information.</p>
-<section class="card"><p class="muted">Latest sensor reading (0–4095)</p><div id="light" class="metric">—</div><p id="updated" class="muted">Waiting for device data…</p></section>
+<header><div><h1>IoT Light Monitor</h1><p class="muted">ESP32 · virtual light sensor · offline dashboard demonstration</p></div><span class="status">OFFLINE DEMO · NOT LIVE</span></header>
+<p class="notice"><strong>Sample data only:</strong> This page does not connect to Wi-Fi, MQTT, an ESP32, or any live sensor. The values below are fixed examples for demonstrating the dashboard layout. They are not real readings.</p>
+<section class="card"><p class="muted">Example sensor reading (0–4095)</p><div class="metric">1840</div><p class="muted">Illustrative sample value · not measured</p></section>
 <section class="grid">
-<div class="card"><p class="muted">Device ID</p><div id="device" class="value">—</div></div>
-<div class="card"><p class="muted">Sequence</p><div id="seq" class="value">—</div></div>
-<div class="card"><p class="muted">Uptime</p><div id="uptime" class="value">—</div></div>
-<div class="card"><p class="muted">Messages received</p><div id="messages" class="value">0</div></div>
+<div class="card"><p class="muted">Device ID</p><div class="value">ESP32-SIM-DEMO</div></div>
+<div class="card"><p class="muted">Example sequence</p><div class="value">12</div></div>
+<div class="card"><p class="muted">Example uptime</p><div class="value">60 s</div></div>
+<div class="card"><p class="muted">Sample messages</p><div class="value">3</div></div>
 </section>
-<section class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><strong>Recent messages</strong><button id="clear">Clear log</button></div><pre id="log">No messages received yet.</pre></section>
-<script>
-(() => {
- const topic="iot-capstone/lokesh/light", broker="wss://broker.hivemq.com:8884/mqtt";
- const status=document.getElementById("status"), log=document.getElementById("log");
- let received=0;
- if(!window.mqtt){status.textContent="MQTT library unavailable";return;}
- const client=mqtt.connect(broker,{clientId:"web-capstone-"+Math.random().toString(16).slice(2),clean:true,connectTimeout:10000,reconnectPeriod:3000});
- function setStatus(t,on){status.textContent=t;status.className="status "+(on?"online":"offline");}
- client.on("connect",()=>{setStatus("Connected · subscribing",true);client.subscribe(topic,{qos:0},e=>{if(e)setStatus("Subscribe failed",false);else setStatus("Online · subscribed",true);});});
- client.on("reconnect",()=>setStatus("Reconnecting…",false));
- client.on("offline",()=>setStatus("Offline",false));
- client.on("error",()=>setStatus("Connection error",false));
- client.on("message",(_t,message)=>{
-  try{
-   const d=JSON.parse(message.toString());
-   if(typeof d.light!=="number")return;
-   received++;
-   document.getElementById("light").textContent=d.light;
-   document.getElementById("device").textContent=d.device??"unknown";
-   document.getElementById("seq").textContent=d.seq??"—";
-   document.getElementById("uptime").textContent=d.uptime_ms==null?"—":(d.uptime_ms/1000).toFixed(1)+" s";
-   document.getElementById("messages").textContent=received;
-   document.getElementById("updated").textContent="Last received: "+new Date().toLocaleTimeString()+(d.simulated?" · simulated":"");
-   const line=new Date().toLocaleTimeString()+"  "+JSON.stringify(d);
-   if(log.textContent==="No messages received yet.")log.textContent="";
-   log.textContent=line+"\n"+log.textContent;
-  }catch(_){}
- });
- document.getElementById("clear").addEventListener("click",()=>{log.textContent="Log cleared.";});
-})();
-</script></body></html>
+<section class="card"><strong>Example message log</strong><pre id="log">SAMPLE 1  {"device":"ESP32-SIM-DEMO","seq":10,"light":1720,"uptime_ms":50000,"simulated":true}
+SAMPLE 2  {"device":"ESP32-SIM-DEMO","seq":11,"light":1795,"uptime_ms":55000,"simulated":true}
+SAMPLE 3  {"device":"ESP32-SIM-DEMO","seq":12,"light":1840,"uptime_ms":60000,"simulated":true}</pre></section>
+</body></html>
