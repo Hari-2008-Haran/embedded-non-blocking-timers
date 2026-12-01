@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "author": "Level 4 IoT Capstone",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": -8, "left": -8, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 90, "left": 210, "attrs": { "value": "512" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "pot1:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "pot1:GND", "black", [ "v0" ] ],
+    [ "esp:34", "pot1:SIG", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
