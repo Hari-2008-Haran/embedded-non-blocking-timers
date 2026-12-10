@@ -1,5 +1,8 @@
 /*
   Level 4 IoT Capstone - Wokwi simulation edition
+  Maintainer: Hariharan (Hari-2008-Haran)
+  Based on the project by lokesh08-cloud:
+  https://github.com/lokesh08-cloud/embedded-non-blocking-timers
   Potentiometer on GPIO34 stands in for the LDR sensor.
   MQTT demo broker is public and unencrypted: demonstration use only.
 */
@@ -10,7 +13,7 @@ const char* WIFI_SSID = "Wokwi-GUEST";
 const char* WIFI_PASSWORD = "";
 const char* MQTT_HOST = "broker.hivemq.com";
 const uint16_t MQTT_PORT = 1883;
-const char* MQTT_TOPIC = "iot-capstone/lokesh/light";
+const char* MQTT_TOPIC = "Hari-2008-Haran/level4/light";
 
 const int SENSOR_PIN = 34;
 const unsigned long SAMPLE_INTERVAL_MS = 5000;
@@ -74,7 +77,7 @@ void sampleSensor(unsigned long now) {
   item.light = analogRead(SENSOR_PIN);
   item.uptimeMs = now;
   enqueueReading(item);
-  Serial.printf("Sample #%lu light=%d queue=%u\n", item.seq, item.light, (unsigned)queueCount);
+  Serial.printf("Sample #%lu light=%d queue=%u\\n", item.seq, item.light, (unsigned)queueCount);
 }
 
 void publishOneQueuedReading() {
@@ -82,7 +85,7 @@ void publishOneQueuedReading() {
   Reading item = queueData[queueHead];
   char payload[160];
   snprintf(payload, sizeof(payload),
-           "{\"device\":\"wokwi-esp32\",\"seq\":%lu,\"light\":%d,\"uptime_ms\":%lu,\"simulated\":true}",
+           "{\\\"device\\\":\\\"wokwi-esp32\\\",\\\"seq\\\":%lu,\\\"light\\\":%d,\\\"uptime_ms\\\":%lu,\\\"simulated\\\":true}",
            item.seq, item.light, item.uptimeMs);
   if (mqtt.publish(MQTT_TOPIC, payload)) {
     queueHead = (queueHead + 1) % QUEUE_CAPACITY;
@@ -98,7 +101,7 @@ void setup() {
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setKeepAlive(30);
   mqtt.setSocketTimeout(2);
-  Serial.println("\nLevel 4 IoT Capstone - Wokwi simulation");
+  Serial.println("\\nLevel 4 IoT Capstone - Wokwi simulation");
   lastWiFiAttempt = millis() - WIFI_RETRY_INTERVAL_MS;
 }
 
