@@ -1,5 +1,7 @@
 /*
   Level 3: ESP32 LDR -> MQTT with reconnect + offline RAM queue
+  Maintainer: Hariharan (Hari-2008-Haran)
+  Original project structure and implementation credited to lokesh08-cloud.
 
   Libraries:
     - ESP32 Arduino core (WiFi)
@@ -22,7 +24,7 @@ const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 
 const char* MQTT_HOST = "test.mosquitto.org";
 const uint16_t MQTT_PORT = 1883;
-const char* MQTT_TOPIC = "lokesh08-cloud/level3/ldr";
+const char* MQTT_TOPIC = "Hari-2008-Haran/level3/ldr";
 
 const int LDR_PIN = 34;
 const unsigned long SAMPLE_INTERVAL_MS = 1000UL;
