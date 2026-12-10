@@ -1,14 +1,14 @@
 # Capstone evidence
 
-Add genuine evidence after running the project on hardware.
+Add genuine evidence after running the project.
 
-1. Dashboard data: screenshot the browser showing a live light reading, device ID, sequence number and message count.
-2. Reliability: screenshot Serial Monitor showing readings queued while Wi-Fi/MQTT is unavailable and buffered sequence numbers sent after reconnection.
-3. Secrets handling: show that local secrets.h is ignored by Git; never screenshot or publish the actual password.
+1. Wokwi simulation: screenshot the ESP32 and potentiometer circuit.
+2. Serial output: screenshot the Serial Monitor showing Wi-Fi/MQTT connection and published simulated readings.
+3. Secrets handling: for the hardware firmware, show that local `secrets.h` is ignored by Git; never screenshot or publish the actual password.
 
 Suggested filenames:
-- dashboard-live.png
-- offline-reconnect.png
+- wokwi-simulation.png
+- serial-mqtt-output.png
 - gitignore-secrets.png
 
-Do not add fabricated screenshots or claim hardware validation until these tests have actually been performed.
+The browser dashboard is a static sample-data page, not a live MQTT dashboard. Do not add fabricated screenshots or claim hardware validation until those tests have actually been performed.
