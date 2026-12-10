@@ -1,5 +1,8 @@
 # Level 3 — ESP32 MQTT Sensor Monitor with Offline Buffering
 
+**Maintainer:** Hariharan ([Hari-2008-Haran](https://github.com/Hari-2008-Haran))  
+**Original project:** [lokesh08-cloud/embedded-non-blocking-timers](https://github.com/lokesh08-cloud/embedded-non-blocking-timers) — credit to the original author.
+
 ## Overview
 This project reads an LDR light sensor with an ESP32 and publishes readings to an MQTT broker over Wi-Fi. If Wi-Fi or MQTT is unavailable, readings are queued in a fixed-size RAM buffer and sent after the connection returns.
 
@@ -36,7 +39,7 @@ This divider orientation generally gives a higher ADC reading in brighter light.
 5. Upload and open Serial Monitor at 115200 baud.
 
 ## MQTT destination
-The example uses the public test broker `test.mosquitto.org:1883` and topic `lokesh08-cloud/level3/ldr`. This broker is public and unencrypted; use it only for non-sensitive demonstration data. Public test brokers are not guaranteed to be available and other users may see or publish to public topics.
+This version uses the public test broker `test.mosquitto.org:1883` and topic `Hari-2008-Haran/level3/ldr`. This broker is public and unencrypted; use it only for non-sensitive demonstration data. Public test brokers are not guaranteed to be available and other users may see or publish to public topics.
 
 Subscribe to the topic with MQTT Explorer or another MQTT client to see live JSON messages.
 
@@ -51,7 +54,7 @@ Subscribe to the topic with MQTT Explorer or another MQTT client to see live JSO
 
 ## Evidence: verify data arriving
 A hardware run is needed to produce genuine broker evidence; this repository does not claim a device test has already happened.
-1. Subscribe to `lokesh08-cloud/level3/ldr` on `test.mosquitto.org` using MQTT Explorer.
+1. Subscribe to `Hari-2008-Haran/level3/ldr` on `test.mosquitto.org` using MQTT Explorer.
 2. Power the ESP32 and confirm JSON messages arrive with `device`, `seq`, `uptime_ms`, and `ldr` fields.
 3. Temporarily switch off the ESP32's Wi-Fi access point, or otherwise interrupt network access. Confirm the Serial Monitor reports queued readings.
 4. Restore Wi-Fi. Confirm the Serial Monitor reports MQTT reconnection and queued messages being published, and observe the messages arrive in the subscriber.
